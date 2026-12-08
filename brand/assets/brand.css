@@ -1,0 +1,102 @@
+:root {
+  --ld-paper: #F2EEE7;
+  --ld-ink: #22221F;
+  --ld-body-secondary: #5E5D58;
+  --ld-muted: #77746E;
+  --ld-cobalt: #243DCC;
+  --ld-hero-dot: #3148D5;
+  --ld-mark-dot-light: #3952DD;
+  --ld-work-stone: #E8E6E0;
+  --ld-charcoal: #20201F;
+  --ld-dark-secondary: #C8C3BC;
+  --ld-periwinkle: #C4CAFF;
+  --ld-white: #FFFFFF;
+  --ld-notes-navy: #252845;
+  --ld-notes-lilac: #DADBF1;
+  --ld-notes-ink: #20213A;
+  --ld-notes-pale: #BCBFE7;
+  --ld-og-dot: #BFC5FF;
+  --ld-og-secondary: #D0D1E8;
+  --ld-rule-paper: #C9C4BC;
+  --ld-rule-stone: #C5C3BD;
+  --ld-rule-dark: #555550;
+  --ld-project-ink: #1E2030;
+  --ld-project-lilac: #B9B5EC;
+  --ld-project-blue: #2D45BB;
+  --ld-project-peach: #FFAB95;
+  --ld-project-lime: #C8DB9B;
+  --ld-project-sand: #E9CB87;
+  --ld-project-rose: #C58FA6;
+  --ld-reveal-text: #F4F0E9;
+  --ld-reveal-rose: #DBACB2;
+  --ld-reveal-bright-blue: #3855E5;
+  --ld-reveal-deep-blue: #18276B;
+  --ld-reveal-cobalt: #243BD0;
+  --ld-reveal-slate: #29365E;
+  --ld-reveal-wash-dark: #111F66;
+  --ld-stamp: #3149D8;
+  --ld-reveal-base:
+    radial-gradient(ellipse at 12% 100%, var(--ld-reveal-rose) 0%, transparent 34%),
+    radial-gradient(ellipse at 78% 78%, var(--ld-reveal-bright-blue) 0%, transparent 49%),
+    linear-gradient(132deg, var(--ld-reveal-deep-blue) 3%, var(--ld-reveal-cobalt) 52%, var(--ld-reveal-slate) 100%);
+  --ld-reveal-composite:
+    radial-gradient(circle at 18% 20%, rgb(255 255 255 / .0352), transparent 34%),
+    radial-gradient(circle at 78% 30%, rgb(17 31 102 / .16), transparent 44%),
+    var(--ld-reveal-base);
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope/manrope-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope/manrope-latin-700-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope/manrope-latin-800-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans/dm-sans-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans/dm-sans-latin-500-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans/dm-sans-latin-600-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans/dm-sans-latin-700-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
