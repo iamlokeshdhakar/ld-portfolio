@@ -28,7 +28,7 @@ export const LABS = [
     level: "Beginner to advanced",
     title: ["Search by meaning.", "From the first vector to the source code."],
     about: "Qdrant is a database that finds things that are alike, such as texts with the same meaning. You learn how it stores them, how it finds the closest ones, and how to run it for real. The first level explains databases and vectors from the start.",
-    inside: [{ count: 70, what: "lessons" }, { count: 21, what: "labs" }, { count: 10, what: "projects" }],
+    inside: [{ count: 80, what: "lessons" }, { count: 21, what: "labs" }, { count: 11, what: "levels" }],
     state: { kind: "complete", note: "All 11 levels are finished." },
     version: "Qdrant 1.21.0",
     questions: [
