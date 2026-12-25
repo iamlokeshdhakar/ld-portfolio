@@ -58,7 +58,8 @@ button { font: inherit; }
 @media (max-width: 950px) {
   .site-header { display: flex; justify-content: space-between; padding: 22px 5%; }
   .desktop-nav, .site-header .contact-button { display: none; }
-  .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 42px; height: 42px; padding: 8px; border: 0; background: none; color: inherit; cursor: pointer; }
+  .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 42px; height: 42px; padding: 8px; border: 0; background: none; color: var(--ink); transition: color .35s ease; cursor: pointer; }
+  .menu-toggle--light { color: #fff; }
   .menu-toggle span { display: block; height: 1.5px; width: 26px; background: currentColor; transition: transform .25s; }
   .menu-toggle span:last-child { width: 19px; }
   .menu-toggle[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
