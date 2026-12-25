@@ -85,6 +85,7 @@
 .labshelf .ls-badge { display: inline-block; margin-right: 10px; padding: 3px 10px; border-radius: 999px; background: #E9CB87; color: #22221F; font: 500 12px/1.5 var(--ls-text); white-space: nowrap; }
 .labshelf .ls-badge.ls-complete { background: #C8DB9B; }
 .labshelf .ls-lilac { background: var(--ls-lilac); } .labshelf .ls-coral { background: var(--ls-coral); } .labshelf .ls-leaf { background: var(--ls-leaf); } .labshelf .ls-mustard { background: var(--ls-mustard); } .labshelf .ls-peach { background: var(--ls-peach); }
+.labshelf .ls-art { overflow: visible; } /* the outer ring of one drawing reaches past its sheet */
 .labshelf .ls-art * { vector-effect: non-scaling-stroke; }
 
 /* 5. HERO. The wordmark fills the window, but never more than 30 percent of its height. */
@@ -178,7 +179,8 @@
 @keyframes ls-drop { 0% { transform: translateY(-1.1em); } 55% { transform: translateY(0) scale(1, 1); } 66% { transform: scale(1.18, .8); } 80% { transform: scale(.94, 1.08); } 100% { transform: none; } }
 @keyframes ls-rise { from { opacity: 0; transform: translateY(30px); } }
 .labshelf .ls-drop { display: inline-block; transform-origin: 50% 82%; animation: ls-drop 900ms var(--ls-ease) 250ms both; }
-@supports (animation-timeline: view()) { .labshelf :is(.ls-lab, .ls-intro, .ls-steps, .ls-finder, .ls-trust, .ls-closing) { animation: ls-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } }
+/* clip instead of hidden: a band with hidden overflow is a scroll container, and view() would watch the band and not the window. */
+@supports (animation-timeline: view()) { .labshelf .ls-band { overflow: clip; } .labshelf :is(.ls-lab, .ls-intro, .ls-steps, .ls-finder, .ls-trust, .ls-closing) { animation: ls-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } }
 
 /* 12. SMALLER WINDOWS */
 @media (max-width: 767px) {
