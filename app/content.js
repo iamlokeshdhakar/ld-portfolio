@@ -1,3 +1,16 @@
+import { LABS, linkTo, opensLong } from './labs/labs.mjs';
+
+/** The lab cards take their facts from labs.mjs, so a launch or a new number changes only that file. */
+function labProject(id, project) {
+  const lab = LABS.find((item) => item.id === id);
+  const count = (what) => lab.inside.find((item) => item.what === what).count;
+  return {
+    ...project, slug: `${id}-lab`, title: `${lab.name}.`, visual: id,
+    description: project.description(count('lessons'), count('labs')),
+    href: linkTo(lab) ?? '/labs', status: lab.url ? null : opensLong(lab),
+  };
+}
+
 export const projects = [
   {
     slug: 'knowledge-graph', number: '01', kind: 'PRODUCT ENGINEERING · AXY', title: 'A safer way to edit a knowledge graph.',
@@ -11,26 +24,34 @@ export const projects = [
     detail: 'HYBRID SEARCH / APPLIED AI', color: 'blue', visual: 'search',
     href: '/case-studies/hybrid-retrieval', caseStudy: '/case-studies/hybrid-retrieval', action: 'Read the case study',
   },
+  labProject('nearest', {
+    number: '03', kind: 'INTERACTIVE COURSE · QDRANT', detail: 'VECTOR SEARCH / WORKING MODELS', color: 'night',
+    description: (lessons, labs) => `I built ${lessons} lessons and ${labs} browser labs that explain Qdrant, from the first vector to the source code.`,
+  }),
+  labProject('keyspace', {
+    number: '04', kind: 'INTERACTIVE COURSE · REDIS', detail: 'DATA IN MEMORY / WORKING MODELS', color: 'umber',
+    description: (lessons, labs) => `The same idea for Redis, with ${lessons} lessons and ${labs} labs. Crash a server or fill its memory, and see what survives.`,
+  }),
   {
-    slug: 'scope-seeker', number: '03', kind: 'STARTUP PROJECT · COLLEGE', title: 'Scope Seeker.',
+    slug: 'scope-seeker', number: '05', kind: 'STARTUP PROJECT · COLLEGE', title: 'Scope Seeker.',
     description: 'A student startup attempt to make job discovery more relevant. Three of us built most of the frontend before pausing during placements.',
     detail: 'PRODUCT RESEARCH / FRONTEND PROTOTYPE', color: 'peach', visual: 'scope',
     href: 'https://scopeseeker-frontend.vercel.app/', caseStudy: '/case-studies/scope-seeker', action: 'Visit project', code: 'https://github.com/iamlokeshdhakar/scope-seeker',
   },
   {
-    slug: 'easy-task', number: '04', kind: 'COLLABORATIVE WEB APP', title: 'Easy Task.',
+    slug: 'easy-task', number: '06', kind: 'COLLABORATIVE WEB APP', title: 'Easy Task.',
     description: 'A project management app for organizing work, tracking progress, and collaborating as a team.',
     detail: 'NODE.JS / MONGODB / SOCKET.IO', color: 'lime', visual: 'tasks',
     href: 'https://easy-task.onrender.com/', action: 'Visit project', code: 'https://github.com/iamlokeshdhakar/easy-task-project-management',
   },
   {
-    slug: 'medianeeti', number: '05', kind: 'DIGITAL EXPERIENCE', title: 'Medianeeti.',
+    slug: 'medianeeti', number: '07', kind: 'DIGITAL EXPERIENCE', title: 'Medianeeti.',
     description: 'A digital home for a creative and marketing agency, designed to introduce its work and services.',
     detail: 'NEXT.JS / TYPESCRIPT / TAILWIND CSS', color: 'sand', visual: 'studio',
     href: 'https://medianeeti.in/', action: 'Visit project',
   },
   {
-    slug: 'cameras-inside', number: '06', kind: 'PORTFOLIO WEBSITE', title: 'Cameras Inside.',
+    slug: 'cameras-inside', number: '08', kind: 'PORTFOLIO WEBSITE', title: 'Cameras Inside.',
     description: 'A responsive portfolio for a professional photographer, built to put imagery and storytelling first.',
     detail: 'NEXT.JS / TYPESCRIPT / TAILWIND CSS', color: 'rose', visual: 'camera',
     href: 'https://camerasinside.vercel.app/', action: 'Visit project',
