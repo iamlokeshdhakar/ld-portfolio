@@ -1,0 +1,204 @@
+/*
+ * Labshelf, the labs page. Every rule starts with .labshelf and every class with ls-,
+ * so nothing here can change another page.
+ */
+
+/* 1. CONNECT: the only values that depend on this repo. */
+.labshelf {
+  --ls-display: 'Manrope', sans-serif; /* the site's Manrope, loaded in app/globals.css */
+  --ls-text: 'DM Sans', Arial, sans-serif; /* the site's DM Sans, loaded in app/globals.css */
+  --ls-top: clamp(96px, 7.4vw, 112px); /* free space for the site's header, which lies over the page */
+}
+
+/* 2. TOKENS. The answer card is a light card inside a dark panel, so it takes the page's own set again. */
+.labshelf, .labshelf .ls-answer {
+  --ls-page: #F2EEE7; --ls-band: #E8E6E0; --ls-deep: #20201F; --ls-soft: #C5C0ED;
+  --ls-ink: #22221F; --ls-ink-2: #5E5D58; --ls-ink-3: #66625C;
+  --ls-line: #C9C4BC; --ls-edge: #BFBAB0;
+  --ls-accent: #3149D8;
+  --ls-btn: #24232D; --ls-btn-ink: #FFFFFF; --ls-btn-hover: #3149D8;
+  --ls-fill: #22221F; --ls-fill-ink: #F2EEE7;
+  --ls-lilac: #C5C0ED; --ls-coral: #FFAB95; --ls-leaf: #C8DB9B; --ls-mustard: #E9CB87; --ls-peach: #F3C7AA;
+  --ls-shadow: 0 24px 60px rgb(34 34 31 / .16);
+}
+/* Dark sections, in both themes. */
+.labshelf .ls-dark {
+  --ls-ink: #F2EEE7; --ls-ink-2: #C7C4BC; --ls-ink-3: #A19E97; --ls-line: #52524C;
+  --ls-accent: #A89FF1;
+  --ls-btn: #C5C0ED; --ls-btn-ink: #24232D; --ls-btn-hover: #C5C0ED;
+  --ls-fill: #C5C0ED; --ls-fill-ink: #24232D;
+}
+/* Dark theme. It does nothing until the site sets data-ls-theme="dark" on .labshelf. */
+.labshelf[data-ls-theme="dark"], .labshelf[data-ls-theme="dark"] .ls-answer {
+  --ls-page: #20201F; --ls-band: #292927; --ls-deep: #24232D; --ls-soft: #3A394B;
+  --ls-ink: #F2EEE7; --ls-ink-2: #C7C4BC; --ls-ink-3: #A19E97;
+  --ls-line: #52524C; --ls-edge: #52524C;
+  --ls-accent: #A89FF1;
+  --ls-btn: #C5C0ED; --ls-btn-ink: #24232D; --ls-btn-hover: #C5C0ED;
+  --ls-fill: #F2EEE7; --ls-fill-ink: #20201F;
+  --ls-lilac: #484650; --ls-coral: #56413B; --ls-leaf: #484D3D; --ls-mustard: #504938; --ls-peach: #534840;
+  --ls-shadow: 0 24px 60px rgb(0 0 0 / .5);
+}
+.labshelf {
+  --ls-gutter: clamp(24px, 4vw, 72px); --ls-section: clamp(48px, 5vw, 80px);
+  --ls-ease: cubic-bezier(.22, 1, .36, 1); --ls-t: 350ms;
+}
+
+/* 3. BASE. Takes back what the site's own element styles may set. */
+.labshelf { position: relative; background: var(--ls-page); color: var(--ls-ink); font: 400 16px/1.65 var(--ls-text); letter-spacing: normal; text-align: left; overflow-x: clip; overflow-wrap: break-word; }
+.labshelf *, .labshelf *::before, .labshelf *::after { box-sizing: border-box; }
+.labshelf :is(section, article) { width: auto; max-width: none; min-height: 0; margin: 0; padding: 0; border: 0; background: none; }
+.labshelf :is(h1, h2, h3, p, ul, ol, li, dl, dt, dd) { margin: 0; padding: 0; max-width: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: none; list-style: none; }
+.labshelf :is(a, button) { color: inherit; letter-spacing: inherit; text-decoration: none; }
+.labshelf i { font-style: normal; }
+.labshelf :is(.ls-link, .ls-circle, .ls-poster) { color: inherit; }
+.labshelf :is(.ls-btn, .ls-link, .ls-circle, .ls-poster) { text-decoration: none; }
+.labshelf svg { display: block; max-width: 100%; }
+.labshelf .ls-answer, .labshelf .ls-dark { color: var(--ls-ink); }
+.labshelf :focus-visible { outline: 2px solid var(--ls-ink); outline-offset: 3px; }
+.labshelf .ls-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 4. SHARED PIECES */
+.labshelf .ls-band { position: relative; padding: var(--ls-section) var(--ls-gutter); overflow: hidden; }
+.labshelf .ls-band > * { max-width: 1480px; margin-inline: auto; }
+.labshelf .ls-stone { background: var(--ls-band); }
+.labshelf .ls-night { background: var(--ls-deep); }
+.labshelf .ls-flush { padding-top: 0; }
+.labshelf .ls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.labshelf .ls-labels { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.labshelf .ls-label { font: 600 12px/1.4 var(--ls-text); letter-spacing: .08em; text-transform: uppercase; }
+.labshelf .ls-meta { font: 400 12px/1.6 var(--ls-text); letter-spacing: .07em; text-transform: uppercase; color: var(--ls-ink-3); }
+.labshelf .ls-small { font-size: 14px; line-height: 1.55; color: var(--ls-ink-2); }
+.labshelf .ls-stop { color: var(--ls-accent); }
+.labshelf .ls-pair { font: 700 clamp(36px, 4.8vw, 72px)/1 var(--ls-display); letter-spacing: -.067em; text-wrap: balance; }
+.labshelf .ls-pair > span { display: block; font-weight: 400; }
+.labshelf .ls-btn { display: inline-flex; align-items: center; gap: 18px; min-height: 46px; padding: 6px 6px 6px 18px; border: 0; border-radius: 999px; background: var(--ls-btn); color: var(--ls-btn-ink); font: 400 14px/1.2 var(--ls-text); transition: background var(--ls-t) var(--ls-ease), transform var(--ls-t) var(--ls-ease); }
+.labshelf .ls-btn > i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #D6D1EF; color: #24232D; transition: transform var(--ls-t) var(--ls-ease); }
+.labshelf .ls-btn:hover { background: var(--ls-btn-hover); color: var(--ls-btn-ink); transform: translateY(-2px); }
+.labshelf .ls-btn:hover > i { transform: rotate(45deg); }
+.labshelf .ls-link { display: inline-flex; align-items: baseline; gap: 10px; padding: 17px 0 5px; border-bottom: 1px solid currentColor; font-size: 14px; line-height: 1.55; }
+.labshelf .ls-link > i { transition: transform var(--ls-t) var(--ls-ease); }
+.labshelf .ls-link:hover > i { transform: translate(2px, -2px); }
+.labshelf .ls-circle { flex: none; display: grid; place-items: center; width: 104px; height: 104px; border: 1px solid currentColor; border-radius: 50%; font-size: 36px; line-height: 1; transition: background var(--ls-t) var(--ls-ease), color var(--ls-t) var(--ls-ease); }
+.labshelf .ls-circle:hover { background: var(--ls-fill); border-color: var(--ls-fill); color: var(--ls-fill-ink); }
+.labshelf .ls-soon { display: inline-flex; align-items: center; min-height: 46px; padding: 6px 18px; border: 1px dashed currentColor; border-radius: 999px; font-size: 14px; line-height: 1.3; }
+.labshelf .ls-badge { display: inline-block; margin-right: 10px; padding: 3px 10px; border-radius: 999px; background: #E9CB87; color: #22221F; font: 500 12px/1.5 var(--ls-text); white-space: nowrap; }
+.labshelf .ls-badge.ls-complete { background: #C8DB9B; }
+.labshelf .ls-lilac { background: var(--ls-lilac); } .labshelf .ls-coral { background: var(--ls-coral); } .labshelf .ls-leaf { background: var(--ls-leaf); } .labshelf .ls-mustard { background: var(--ls-mustard); } .labshelf .ls-peach { background: var(--ls-peach); }
+.labshelf .ls-art * { vector-effect: non-scaling-stroke; }
+
+/* 5. HERO. The wordmark fills the window, but never more than 30 percent of its height. */
+.labshelf .ls-hero { padding-top: var(--ls-top); padding-bottom: clamp(24px, 2.6vw, 40px); }
+.labshelf .ls-wordmark { margin-block: clamp(18px, 2.2vw, 36px) clamp(22px, 2.8vw, 44px); font: 800 clamp(56px, min(25.3vw, 30vh), 340px)/.86 var(--ls-display); letter-spacing: -.105em; white-space: nowrap; }
+.labshelf .ls-wordmark > span { margin-left: -.04em; }
+.labshelf .ls-hero-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(28px, 5vw, 88px); align-items: end; }
+.labshelf .ls-claim { font: 700 clamp(24px, 2.7vw, 38px)/1.14 var(--ls-display); letter-spacing: -.055em; }
+.labshelf .ls-claim > span { display: block; font-weight: 400; }
+.labshelf .ls-hero-act { display: grid; gap: 14px; }
+.labshelf .ls-hero-act > p { max-width: 50ch; color: var(--ls-ink-2); font-size: 17px; line-height: 1.55; }
+
+/* 6. LAB CARDS. The rows of two neighbours line up through the subgrid. */
+.labshelf #labs, .labshelf #how { scroll-margin-top: 40px; }
+.labshelf #find { scroll-margin-top: 78px; }
+.labshelf .ls-labs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px); margin-top: clamp(16px, 1.8vw, 26px); }
+.labshelf .ls-lab { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 7; gap: 12px; }
+.labshelf .ls-labs.ls-odd > .ls-lab:last-child { grid-column: 1 / -1; }
+.labshelf .ls-poster { position: relative; display: block; height: clamp(190px, min(23vw, 36vh), 340px); margin-bottom: 4px; border-radius: 20px; overflow: hidden; container-type: inline-size; }
+.labshelf .ls-poster .ls-art { position: absolute; right: 5%; top: 7%; width: 32cqi; max-height: 86%; height: auto; transition: transform 800ms var(--ls-ease); }
+.labshelf a.ls-poster:hover .ls-art { transform: scale(1.03); }
+.labshelf .ls-poster-name { position: absolute; z-index: 1; left: 22px; bottom: 20px; font: 800 clamp(34px, 13cqi, 76px)/.88 var(--ls-display); letter-spacing: -.09em; }
+.labshelf .ls-poster-name > span { display: block; white-space: nowrap; }
+.labshelf .ls-poster-arrow { position: absolute; z-index: 1; right: 18px; bottom: 16px; display: none; place-items: center; width: 48px; height: 48px; border: 1px solid currentColor; border-radius: 50%; transition: background var(--ls-t) var(--ls-ease), color var(--ls-t) var(--ls-ease); }
+.labshelf a.ls-poster:hover .ls-poster-arrow { background: var(--ls-fill); color: var(--ls-fill-ink); }
+@container (min-width: 540px) { .labshelf .ls-poster-arrow { display: grid; } .labshelf .ls-poster .ls-art { right: 84px; } }
+.labshelf .ls-lab > .ls-labels { padding-top: 12px; border-top: 1px solid var(--ls-ink); }
+.labshelf .ls-lab-title { font: 700 clamp(22px, 2.2vw, 30px)/1.14 var(--ls-display); letter-spacing: -.06em; text-wrap: balance; }
+.labshelf .ls-lab-title > span:not(.ls-hidden) { display: block; font-weight: 400; }
+.labshelf .ls-about { max-width: 62ch; color: var(--ls-ink-2); line-height: 1.55; }
+.labshelf .ls-inside { display: flex; flex-wrap: wrap; border-block: 1px solid var(--ls-edge); }
+.labshelf .ls-inside > div { display: flex; align-items: baseline; gap: 7px; margin-right: clamp(18px, 2.4vw, 34px); padding: 10px 0; }
+.labshelf .ls-inside dd { order: -1; font: 700 26px/1.1 var(--ls-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.labshelf .ls-inside dt { color: var(--ls-ink-2); font-size: 14px; }
+.labshelf .ls-state { max-width: 62ch; }
+.labshelf .ls-go { align-self: end; margin-top: 4px; }
+
+/* 7. FIND YOURS. The one cobalt panel, and the only gradient. */
+.labshelf .ls-pad { padding-block: 10px; background: linear-gradient(var(--ls-band) 50%, var(--ls-page) 50%); }
+.labshelf .ls-panel { margin: 0 10px; padding: clamp(24px, 2.6vw, 40px) clamp(14px, 3.4vw, 56px); border-radius: 24px; background: radial-gradient(ellipse 42% 58% at 12% 102%, #DDAFB1 0%, rgb(144 126 188 / .75) 45%, transparent 100%), radial-gradient(ellipse 45% 50% at 78% 78%, #3551DC 0%, transparent 100%), linear-gradient(115deg, #1A296C 0%, #2137C0 52%, #2A3EA2 100%); }
+.labshelf .ls-panel > * { max-width: 1360px; margin-inline: auto; }
+.labshelf .ls-panel > :is(.ls-label, .ls-pair) { text-align: center; }
+.labshelf .ls-panel > .ls-pair { margin-block: 10px clamp(16px, 1.8vw, 26px); }
+.labshelf .ls-finder { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px clamp(18px, 3vw, 44px); }
+.labshelf .ls-asks { display: grid; padding: 4px 18px; border-radius: 20px; background: rgb(20 22 48 / .66); }
+.labshelf .ls-asks button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; min-height: 52px; margin: 0; padding: 10px 6px; border: 0; border-radius: 0; background: none; color: var(--ls-ink); font: 400 clamp(17px, 1.4vw, 20px)/1.25 var(--ls-display); letter-spacing: -.03em; text-align: left; cursor: pointer; transition: padding var(--ls-t) var(--ls-ease); }
+.labshelf .ls-asks button + button { border-top: 1px solid rgb(242 238 231 / .28); }
+.labshelf .ls-asks button:hover { padding-left: 14px; }
+.labshelf .ls-asks button[aria-pressed="true"] { font-weight: 700; }
+.labshelf .ls-asks i { opacity: .6; transition: transform var(--ls-t) var(--ls-ease); }
+.labshelf .ls-asks i.ls-date { opacity: 1; padding: 3px 9px; border: 1px solid rgb(242 238 231 / .5); border-radius: 999px; font: 400 12px/1.4 var(--ls-text); letter-spacing: 0; white-space: nowrap; }
+.labshelf .ls-asks button[aria-pressed="true"] i:not(.ls-date) { opacity: 1; transform: translateX(4px); }
+.labshelf .ls-answer { position: relative; display: grid; align-content: end; gap: 10px; min-height: 260px; padding: clamp(20px, 2.2vw, 30px); border-radius: 20px; overflow: hidden; }
+.labshelf .ls-answer > p { position: relative; max-width: 44ch; }
+.labshelf .ls-answer > .ls-label { align-self: start; max-width: calc(100% - 120px); }
+.labshelf .ls-answer .ls-art { position: absolute; right: 18px; top: 16px; width: 104px; height: 104px; }
+.labshelf .ls-answer-page { font: 700 clamp(26px, 2.6vw, 38px)/1.06 var(--ls-display); letter-spacing: -.055em; text-wrap: balance; }
+
+/* 8. HOW IT WORKS */
+.labshelf .ls-intro { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 14px clamp(28px, 5vw, 80px); align-items: end; margin-block: clamp(16px, 1.8vw, 26px) clamp(20px, 2.4vw, 34px); }
+.labshelf .ls-lead { max-width: 62ch; color: var(--ls-ink-2); font: 400 clamp(18px, 1.45vw, 21px)/1.42 var(--ls-display); letter-spacing: -.025em; text-wrap: pretty; }
+.labshelf .ls-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ls-ink); }
+.labshelf .ls-steps > li { display: grid; gap: 6px; align-content: start; padding: 14px 20px 4px 0; }
+.labshelf .ls-steps > li + li { padding-left: 20px; border-left: 1px solid var(--ls-line); }
+.labshelf .ls-steps h3 { font: 700 20px/1.25 var(--ls-display); letter-spacing: -.03em; }
+.labshelf .ls-steps .ls-small { max-width: 40ch; }
+
+/* 9. WHAT YOU CAN TRUST, with the one tilted object of the page */
+.labshelf .ls-trust { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 100px); align-items: center; padding: clamp(22px, 3.2vw, 48px); border-radius: 24px; background: var(--ls-soft); overflow: hidden; }
+.labshelf .ls-trust-text { display: grid; gap: 14px; min-width: 0; }
+.labshelf .ls-trust-text > p:not(.ls-label) { max-width: 52ch; }
+.labshelf .ls-trust .ls-pair { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.04; letter-spacing: -.06em; }
+.labshelf .ls-trust .ls-star { width: 150px; height: 150px; max-width: none; position: absolute; right: -28px; top: -28px; }
+.labshelf .ls-slip { position: relative; z-index: 1; padding: 20px 24px 10px; border-radius: 20px; background: var(--ls-page); box-shadow: var(--ls-shadow); transform: rotate(3deg); }
+.labshelf .ls-slip dl { margin-top: 10px; }
+.labshelf .ls-slip dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--ls-line); }
+.labshelf .ls-slip dt { font: 700 18px/1.3 var(--ls-display); letter-spacing: -.03em; }
+.labshelf .ls-slip dd { color: var(--ls-ink-2); font-variant-numeric: tabular-nums; }
+
+/* 10. THE END */
+.labshelf .ls-rings { position: absolute; top: 0; right: 0; width: min(62vw, 860px); max-width: none; height: auto; opacity: .1; pointer-events: none; }
+.labshelf .ls-rings ~ * { position: relative; }
+.labshelf .ls-closing { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; margin-top: clamp(24px, 3vw, 48px); }
+.labshelf .ls-closing .ls-pair { font-size: clamp(42px, min(7vw, 15vh), 104px); letter-spacing: -.075em; }
+.labshelf .ls-closing .ls-pair > b { font-weight: 700; }
+.labshelf .ls-ends { margin-top: 24px; }
+.labshelf .ls-note { max-width: 90ch; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--ls-line); }
+.labshelf .ls-band > .ls-note { max-width: 1480px; }
+
+/* 11. MOTION. Things arrive once, then stay still. */
+@keyframes ls-drop { 0% { transform: translateY(-1.1em); } 55% { transform: translateY(0) scale(1, 1); } 66% { transform: scale(1.18, .8); } 80% { transform: scale(.94, 1.08); } 100% { transform: none; } }
+@keyframes ls-rise { from { opacity: 0; transform: translateY(30px); } }
+.labshelf .ls-drop { display: inline-block; transform-origin: 50% 82%; animation: ls-drop 900ms var(--ls-ease) 250ms both; }
+@supports (animation-timeline: view()) { .labshelf :is(.ls-lab, .ls-intro, .ls-steps, .ls-finder, .ls-trust, .ls-closing) { animation: ls-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } }
+
+/* 12. SMALLER WINDOWS */
+@media (max-width: 767px) {
+  .labshelf :is(.ls-hero-foot, .ls-labs, .ls-finder, .ls-intro, .ls-steps, .ls-trust, .ls-closing) { grid-template-columns: minmax(0, 1fr); }
+  .labshelf .ls-wordmark { font-size: clamp(56px, min(22.8vw, 21vh), 180px); }
+  .labshelf .ls-lab { grid-template-rows: none; grid-row: auto; }
+  .labshelf .ls-poster { height: clamp(150px, 46vw, 240px); }
+  .labshelf .ls-panel { margin: 0 6px; }
+  .labshelf .ls-asks button { min-height: 48px; font-size: 16px; }
+  .labshelf .ls-answer { min-height: 0; }
+  .labshelf .ls-answer .ls-art { width: 74px; height: 74px; }
+  .labshelf .ls-steps > li, .labshelf .ls-steps > li + li { grid-template-columns: 74px minmax(0, 1fr); gap: 4px 12px; padding: 14px 0; border-left: 0; }
+  .labshelf .ls-steps > li + li { border-top: 1px solid var(--ls-line); }
+  .labshelf .ls-steps .ls-meta { grid-row: span 2; line-height: 2; }
+  .labshelf .ls-slip { transform: rotate(1.5deg); }
+  .labshelf .ls-circle { width: 76px; height: 76px; font-size: 28px; }
+}
+/* Low windows, such as a small laptop: give the height to the content. */
+@media (max-height: 760px) and (min-width: 768px) {
+  .labshelf { --ls-section: clamp(40px, 4vw, 56px); --ls-top: 92px; }
+  .labshelf .ls-asks button { min-height: 46px; padding-block: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .labshelf *, .labshelf *::before, .labshelf *::after { animation: none !important; transition: none !important; } }

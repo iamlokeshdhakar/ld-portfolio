@@ -54,20 +54,23 @@ button { font: inherit; }
 .reveal-bottom { left: 3%; right: 3%; bottom: 4%; display: flex; justify-content: space-between; align-items: center; font-size: .68rem; letter-spacing: .05em; }
 .reveal-bottom span:first-child { display: flex; align-items: center; gap: 1rem; }
 @keyframes dot-arrive { 0% { opacity: 0; transform: translateY(-1em) scale(.6); } 65% { opacity: 1; transform: translateY(.04em) scale(1.12,.8); } 100% { transform: translateY(0) scale(1); } }
-@media (max-width: 850px) {
+/* The phone menu starts where eight links and the contact button no longer fit beside each other. */
+@media (max-width: 950px) {
   .site-header { display: flex; justify-content: space-between; padding: 22px 5%; }
-  .desktop-nav, .contact-button { display: none; }
+  .desktop-nav, .site-header .contact-button { display: none; }
   .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 42px; height: 42px; padding: 8px; border: 0; background: none; color: inherit; cursor: pointer; }
   .menu-toggle span { display: block; height: 1.5px; width: 26px; background: currentColor; transition: transform .25s; }
   .menu-toggle span:last-child { width: 19px; }
   .menu-toggle[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-toggle[aria-expanded='true'] span:last-child { width: 26px; transform: translateY(-4px) rotate(-45deg); }
-  .mobile-nav:not([hidden]) { position: absolute; display: block; top: 75px; left: 3%; right: 3%; padding: 1.5rem; border: 1px solid #d8d3ca; border-radius: 1.25rem; background: var(--paper); color: var(--ink); box-shadow: 0 20px 50px #1112; animation: menu-in .3s ease both; }
+  .mobile-nav:not([hidden]) { position: absolute; display: block; top: 75px; left: 3%; right: 3%; max-height: calc(100dvh - 90px); overflow-y: auto; padding: 1.5rem; border: 1px solid #d8d3ca; border-radius: 1.25rem; background: var(--paper); color: var(--ink); box-shadow: 0 20px 50px #1112; animation: menu-in .3s ease both; }
   .mobile-nav p { margin: 0 0 1.25rem; color: #77746e; font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; }
   .mobile-nav a { display: flex; align-items: center; justify-content: space-between; padding: .85rem 0; border-bottom: 1px solid #d7d2ca; font-family: 'Manrope', sans-serif; font-size: 1.35rem; letter-spacing: -.04em; }
   .mobile-nav a span { font-family: 'DM Sans', sans-serif; font-size: .7rem; color: #8c8880; letter-spacing: 0; }
   .mobile-nav .mobile-contact { margin-top: 1rem; padding: .9rem 1rem; border: 0; border-radius: 99px; color: white; background: #252430; font-size: 1rem; }
   .mobile-nav .mobile-contact span { color: #fff; font-size: 1.1rem; }
+}
+@media (max-width: 850px) {
   .hero-opening { padding: 0 5%; }
   .hero-eyebrow { top: 22%; }
   .name-wrap { width: 94%; top: 44%; }
