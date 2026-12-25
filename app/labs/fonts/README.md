@@ -1,0 +1,1 @@
+Manrope 500 and 800 and DM Sans 500, Latin, for the share picture in `../opengraph-image.jsx`. The image generator can't read the `.woff2` files in `brand/assets/fonts`, so these are `.woff`. The license (SIL Open Font License 1.1) of each font is in `brand/assets/fonts/manrope/LICENSE` and `brand/assets/fonts/dm-sans/LICENSE`.

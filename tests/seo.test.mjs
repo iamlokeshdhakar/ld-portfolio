@@ -8,9 +8,10 @@ const { posts } = JSON.parse(await readFile(new URL('../lib/field-notes.json', i
 
 test('sitemap covers all portfolio routes without duplicates or invented dates', () => {
   const paths = sitemapPaths(caseStudies, posts);
-  assert.equal(paths.length, 3 + caseStudies.length + posts.length);
+  assert.equal(paths.length, 4 + caseStudies.length + posts.length);
   assert.equal(new Set(paths).size, paths.length);
   assert.ok(paths.includes('/'));
+  assert.ok(paths.includes('/labs'));
   assert.ok(paths.includes(`/notes/${posts.at(-1).slug}`));
 });
 
