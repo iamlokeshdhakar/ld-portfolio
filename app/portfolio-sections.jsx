@@ -8,9 +8,20 @@ function LabVisual({ lab }) {
   return <div className={`visual-lab visual-lab--${lab.id}`} aria-hidden="true"><span className="lab-line">{lab.title[0]}</span><Art name={lab.drawing}/><strong>{lab.wordmark.map((word, index) => <span key={word}>{word}{index === lab.wordmark.length - 1 && <i>.</i>}</span>)}</strong></div>;
 }
 
-function projectLabel({ caseStudy, status, title }) {
+const isExternal = (href) => href.startsWith('http');
+
+function projectLabel({ caseStudy, status, title, href }) {
   if (caseStudy) return `Read the case study: ${title}`;
-  return status ? `See ${title.replace(/\.$/, '')} on the Labs page` : `Visit ${title}`;
+  if (!status) return `Visit ${title}`;
+  const name = title.replace(/\.$/, '');
+  return isExternal(href) ? `See the countdown to ${name}` : `See ${name} on the Labs page`;
+}
+
+/** A lab that is not open yet: its opening day, and the page that already tells about it. */
+function ComingSoon({ status, href }) {
+  return <><span className="project-status">{status}</span>{isExternal(href)
+    ? <a href={href} target="_blank" rel="noreferrer">See the countdown <span aria-hidden="true">↗</span></a>
+    : <a href={href}>See the Labs page <span aria-hidden="true">↗</span></a>}</>;
 }
 
 export function ProjectVisual({ type }) {
@@ -40,7 +51,7 @@ export default function PortfolioSections() {
         <a className={`project-visual project-visual--${project.color}`} href={project.caseStudy || project.href} {...(!project.caseStudy && project.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} aria-label={projectLabel(project)}><ProjectVisual type={project.visual}/><span className="project-visual-arrow" aria-hidden="true">↗</span></a>
         <div className="project-meta"><span>{project.number} / {project.kind}</span><span>{project.detail}</span></div>
         <h3>{project.title}</h3><p>{project.description}</p>
-        <div className={`project-links${project.status ? ' project-links--status' : ''}`}>{project.status && <><span className="project-status">{project.status}</span><a href={project.href}>See the Labs page <span aria-hidden="true">↗</span></a></>}{project.caseStudy && <a href={project.caseStudy}>Read case study <span aria-hidden="true">↗</span></a>}{project.href.startsWith('http') && <a href={project.href} target="_blank" rel="noreferrer">{project.slug === 'scope-seeker' ? 'View prototype' : 'Visit project'} <span aria-hidden="true">↗</span></a>}{project.code && <a href={project.code} target="_blank" rel="noreferrer">View code <span aria-hidden="true">↗</span></a>}</div>
+        <div className={`project-links${project.status ? ' project-links--status' : ''}`}>{project.status && <ComingSoon status={project.status} href={project.href}/>}{project.caseStudy && <a href={project.caseStudy}>Read case study <span aria-hidden="true">↗</span></a>}{!project.status && isExternal(project.href) && <a href={project.href} target="_blank" rel="noreferrer">{project.slug === 'scope-seeker' ? 'View prototype' : 'Visit project'} <span aria-hidden="true">↗</span></a>}{project.code && <a href={project.code} target="_blank" rel="noreferrer">View code <span aria-hidden="true">↗</span></a>}</div>
       </article>)}</div>
       <div className="work-more reveal"><p>There’s always more to build.</p><a className="pill-link" href="https://github.com/iamlokeshdhakar" target="_blank" rel="noreferrer">Explore GitHub <span aria-hidden="true">↗</span></a></div>
     </section>

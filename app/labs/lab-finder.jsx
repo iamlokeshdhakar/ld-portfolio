@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Art } from "./drawings";
-import { LABS, linkTo, opensLong, opensShort } from "./labs.mjs";
+import { isOpen, LABS, linkTo, opensLong, opensShort } from "./labs.mjs";
 
 /** The questions of all labs, taking turns, so that neighbours come from different labs. */
 const most = Math.max(...LABS.map((lab) => lab.questions.length));
@@ -17,7 +17,7 @@ export function LabFinder() {
         {QUESTIONS.map((q, i) => (
           <button key={q.ask} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>
             <span>{q.ask}</span>
-            {q.lab.url ? <i aria-hidden="true">→</i> : <i className="ls-date">{opensShort(q.lab)}</i>}
+            {isOpen(q.lab) ? <i aria-hidden="true">→</i> : <i className="ls-date">{opensShort(q.lab)}</i>}
           </button>
         ))}
       </div>

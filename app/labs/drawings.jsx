@@ -13,11 +13,12 @@ const DRAWINGS = {
     line: "M4 10h30v14h-30zM34 17H50M34 39H50M4 54h30v14h-30zM34 61H50M4 76h30v14h-30zM4 98h30v14h-30zM34 105H50M57 10h26a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-26a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM57 32h50a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-50a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM50 54h13v14h-13zM66 54h13v14h-13zM98 54h13v14h-13zM57 98h12a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-12a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM76 105H86M93 98h12a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-12a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM10 83H28",
     solid: "M4 32h30v14h-30zM82 54h13v14h-13z",
   },
-  // Free, for labs to come.
+  // Three records. Each one holds its own values and leads to the others.
   cluster: {
     line: "M40 30a20 20 0 1 0 40 0a20 20 0 1 0 -40 0zM8 86a20 20 0 1 0 40 0a20 20 0 1 0 -40 0zM72 86a20 20 0 1 0 40 0a20 20 0 1 0 -40 0zM50 47L38 69M70 47L82 69M48 86H72M62 26h8v8h-8zM30 82h8v8h-8zM82 82h8v8h-8z",
     solid: "M50 26h8v8h-8zM18 82h8v8h-8zM94 82h8v8h-8z",
   },
+  // Free, for labs to come.
   storage: {
     line: "M14 8h92a6 6 0 0 1 6 6v92a6 6 0 0 1 -6 6h-92a6 6 0 0 1 -6 -6v-92a6 6 0 0 1 6 -6zM22 26h46a4 4 0 0 1 4 4v68a4 4 0 0 1 -4 4h-46a4 4 0 0 1 -4 -4v-68a4 4 0 0 1 4 -4zM84 26h14a4 4 0 0 1 4 4v68a4 4 0 0 1 -4 4h-14a4 4 0 0 1 -4 -4v-68a4 4 0 0 1 4 -4zM28 60h34a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-34a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2zM28 82h34a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-34a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2zM86 40H96M86 50H96M86 60H96M86 70H96M18 17H48",
     solid: "M28 38h34a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-34a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2z",

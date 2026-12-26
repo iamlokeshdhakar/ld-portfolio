@@ -111,6 +111,7 @@
 .labshelf .ls-poster-name > span { display: block; white-space: nowrap; }
 .labshelf .ls-poster-arrow { position: absolute; z-index: 1; right: 18px; bottom: 16px; display: none; place-items: center; width: 48px; height: 48px; border: 1px solid currentColor; border-radius: 50%; transition: background var(--ls-t) var(--ls-ease), color var(--ls-t) var(--ls-ease); }
 .labshelf a.ls-poster:hover .ls-poster-arrow { background: var(--ls-fill); color: var(--ls-fill-ink); }
+@media (min-width: 768px) { .labshelf .ls-odd > .ls-lab:last-child .ls-poster .ls-art { width: auto; height: 86%; } } /* on the wide poster the drawing stays at the right edge */
 @container (min-width: 540px) { .labshelf .ls-poster-arrow { display: grid; } .labshelf .ls-poster .ls-art { right: 84px; } }
 .labshelf .ls-lab > .ls-labels { padding-top: 12px; border-top: 1px solid var(--ls-ink); }
 .labshelf .ls-lab-title { font: 700 clamp(22px, 2.2vw, 30px)/1.14 var(--ls-display); letter-spacing: -.06em; text-wrap: balance; }
