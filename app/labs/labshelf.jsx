@@ -1,14 +1,14 @@
 import "./labshelf.css";
 import { Art, Rings, Star } from "./drawings";
 import { LabFinder } from "./lab-finder";
-import { countLabel, LABS, linkTo, list, opensLong } from "./labs.mjs";
+import { countdownOf, countLabel, LABS, linkTo, list, opensLong } from "./labs.mjs";
 
 function Labels({ left, right }) {
   return <div className="ls-labels"><p className="ls-label">{left}</p><p className="ls-meta">{right}</p></div>;
 }
 
 function LabCard({ lab, n }) {
-  const href = linkTo(lab), titleId = `lab-${lab.id}`;
+  const href = linkTo(lab), countdown = countdownOf(lab), titleId = `lab-${lab.id}`;
   const poster = (
     <>
       <span className="ls-poster-name">
@@ -26,8 +26,8 @@ function LabCard({ lab, n }) {
       <h3 className="ls-lab-title" id={titleId}><span className="ls-hidden">{lab.name}: </span>{lab.title[0]}<span>{lab.title[1]}</span></h3>
       <p className="ls-about">{lab.about}</p>
       <dl className="ls-inside">{lab.inside.map((x) => <div key={x.what}><dt>{x.what}</dt><dd>{x.count}</dd></div>)}</dl>
-      <p className="ls-state ls-small"><span className={`ls-badge ls-${lab.state.kind}`}>{lab.state.kind === "complete" ? "Complete" : "Growing"}</span>{lab.state.note}</p>
-      <p className="ls-go">{href ? <a className="ls-btn" href={href}>Open {lab.name}<i aria-hidden="true">↗</i></a> : <span className="ls-soon">{opensLong(lab)}</span>}</p>
+      <p className="ls-state ls-small">{lab.state.kind && <span className={`ls-badge ls-${lab.state.kind}`}>{lab.state.kind === "complete" ? "Complete" : "Growing"}</span>}{lab.state.note}</p>
+      <p className="ls-go ls-row">{href ? <a className="ls-btn" href={href}>Open {lab.name}<i aria-hidden="true">↗</i></a> : <span className="ls-soon">{opensLong(lab)}</span>}{countdown && <a className="ls-link" href={countdown}>See the countdown<i aria-hidden="true">↗</i></a>}</p>
     </article>
   );
 }

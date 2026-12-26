@@ -1,4 +1,4 @@
-import { LABS, linkTo, opensLong } from './labs/labs.mjs';
+import { countdownOf, isOpen, LABS, linkTo, opensLong } from './labs/labs.mjs';
 
 /** The lab cards take their facts from labs.mjs, so a launch or a new number changes only that file. */
 function labProject(id, project) {
@@ -7,7 +7,7 @@ function labProject(id, project) {
   return {
     ...project, slug: `${id}-lab`, title: `${lab.name}.`, visual: id,
     description: project.description(count('lessons'), count('labs')),
-    href: linkTo(lab) ?? '/labs', status: lab.url ? null : opensLong(lab),
+    href: linkTo(lab) ?? countdownOf(lab) ?? '/labs', status: isOpen(lab) ? null : opensLong(lab),
   };
 }
 
@@ -32,26 +32,30 @@ export const projects = [
     number: '04', kind: 'INTERACTIVE COURSE · REDIS', detail: 'DATA IN MEMORY / WORKING MODELS', color: 'umber',
     description: (lessons, labs) => `The same idea for Redis, with ${lessons} lessons and ${labs} labs. Crash a server or fill its memory, and see what survives.`,
   }),
+  labProject('arcadedb', {
+    number: '05', kind: 'INTERACTIVE COURSE · ARCADEDB', detail: 'DATA MODELS / RECORDED ANSWERS', color: 'moss',
+    description: (lessons, labs) => `${lessons} lessons and ${labs} labs on one database for many kinds of data. Guess what it will do, then compare your guess with a recorded answer.`,
+  }),
   {
-    slug: 'scope-seeker', number: '05', kind: 'STARTUP PROJECT · COLLEGE', title: 'Scope Seeker.',
+    slug: 'scope-seeker', number: '06', kind: 'STARTUP PROJECT · COLLEGE', title: 'Scope Seeker.',
     description: 'A student startup attempt to make job discovery more relevant. Three of us built most of the frontend before pausing during placements.',
     detail: 'PRODUCT RESEARCH / FRONTEND PROTOTYPE', color: 'peach', visual: 'scope',
     href: 'https://scopeseeker-frontend.vercel.app/', caseStudy: '/case-studies/scope-seeker', action: 'Visit project', code: 'https://github.com/iamlokeshdhakar/scope-seeker',
   },
   {
-    slug: 'easy-task', number: '06', kind: 'COLLABORATIVE WEB APP', title: 'Easy Task.',
+    slug: 'easy-task', number: '07', kind: 'COLLABORATIVE WEB APP', title: 'Easy Task.',
     description: 'A project management app for organizing work, tracking progress, and collaborating as a team.',
     detail: 'NODE.JS / MONGODB / SOCKET.IO', color: 'lime', visual: 'tasks',
     href: 'https://easy-task.onrender.com/', action: 'Visit project', code: 'https://github.com/iamlokeshdhakar/easy-task-project-management',
   },
   {
-    slug: 'medianeeti', number: '07', kind: 'DIGITAL EXPERIENCE', title: 'Medianeeti.',
+    slug: 'medianeeti', number: '08', kind: 'DIGITAL EXPERIENCE', title: 'Medianeeti.',
     description: 'A digital home for a creative and marketing agency, designed to introduce its work and services.',
     detail: 'NEXT.JS / TYPESCRIPT / TAILWIND CSS', color: 'sand', visual: 'studio',
     href: 'https://medianeeti.in/', action: 'Visit project',
   },
   {
-    slug: 'cameras-inside', number: '08', kind: 'PORTFOLIO WEBSITE', title: 'Cameras Inside.',
+    slug: 'cameras-inside', number: '09', kind: 'PORTFOLIO WEBSITE', title: 'Cameras Inside.',
     description: 'A responsive portfolio for a professional photographer, built to put imagery and storytelling first.',
     detail: 'NEXT.JS / TYPESCRIPT / TAILWIND CSS', color: 'rose', visual: 'camera',
     href: 'https://camerasinside.vercel.app/', action: 'Visit project',
