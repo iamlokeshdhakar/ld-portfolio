@@ -4,6 +4,9 @@ import FieldNotesPreview from './field-notes-preview';
 import { Art } from './labs/drawings';
 import { LABS } from './labs/labs.mjs';
 
+// The lab cards are dark, so the header turns white while it is over one of them.
+const isLabCard = (project) => LABS.some((lab) => lab.id === project.visual);
+
 function LabVisual({ lab }) {
   return <div className={`visual-lab visual-lab--${lab.id}`} aria-hidden="true"><span className="lab-line">{lab.title[0]}</span><Art name={lab.drawing}/><strong>{lab.wordmark.map((word, index) => <span key={word}>{word}{index === lab.wordmark.length - 1 && <i>.</i>}</span>)}</strong></div>;
 }
@@ -48,7 +51,7 @@ export default function PortfolioSections() {
       <div className="section-top reveal"><span>02 / SELECTED WORK</span><span>A FEW THINGS I’VE BUILT</span></div>
       <div className="work-heading reveal"><h2>Good ideas.<br /><span>Made real.</span></h2><p>From complex systems to the<br/>details people interact with.</p></div>
       <div className="projects-grid">{projects.map((project) => <article className="project-card reveal" key={project.title}>
-        <a className={`project-visual project-visual--${project.color}`} href={project.caseStudy || project.href} {...(!project.caseStudy && project.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} aria-label={projectLabel(project)}><ProjectVisual type={project.visual}/><span className="project-visual-arrow" aria-hidden="true">↗</span></a>
+        <a className={`project-visual project-visual--${project.color}`} href={project.caseStudy || project.href} {...(!project.caseStudy && project.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} aria-label={projectLabel(project)} data-header-theme={isLabCard(project) ? 'light' : undefined}><ProjectVisual type={project.visual}/><span className="project-visual-arrow" aria-hidden="true">↗</span></a>
         <div className="project-meta"><span>{project.number} / {project.kind}</span><span>{project.detail}</span></div>
         <h3>{project.title}</h3><p>{project.description}</p>
         <div className={`project-links${project.status ? ' project-links--status' : ''}`}>{project.status && <ComingSoon status={project.status} href={project.href}/>}{project.caseStudy && <a href={project.caseStudy}>Read case study <span aria-hidden="true">↗</span></a>}{!project.status && isExternal(project.href) && <a href={project.href} target="_blank" rel="noreferrer">{project.slug === 'scope-seeker' ? 'View prototype' : 'Visit project'} <span aria-hidden="true">↗</span></a>}{project.code && <a href={project.code} target="_blank" rel="noreferrer">View code <span aria-hidden="true">↗</span></a>}</div>

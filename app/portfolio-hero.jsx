@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { scrollProgress } from '../lib/motion.mjs';
+import { isOverArea, scrollProgress } from '../lib/motion.mjs';
 import PortfolioSections from './portfolio-sections';
 
 const links = [
@@ -17,13 +17,14 @@ const links = [
 export default function PortfolioHero() {
   const storyRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [darkScene, setDarkScene] = useState(false);
+  const headerRef = useRef(null);
+  const [darkScene, setDarkScene] = useState({ brand: false, menu: false });
 
   useEffect(() => {
     const story = storyRef.current;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
-    let lastDark = false;
+    let lastDark = { brand: false, menu: false };
 
     const update = () => {
       frame = 0;
@@ -32,12 +33,17 @@ export default function PortfolioHero() {
       const storyRect = story.getBoundingClientRect();
       const progress = scrollProgress(-storyRect.top, distance);
       story.style.setProperty('--progress', String(progress));
-      const onDarkSection = [...document.querySelectorAll('[data-header-theme="light"]')].some((section) => {
-        const rect = section.getBoundingClientRect();
-        return rect.top <= 45 && rect.bottom > 45;
-      });
-      const nextDark = onDarkSection || (storyRect.bottom > 45 && progress > 0.45);
-      if (nextDark !== lastDark) {
+      const darkAreas = [...document.querySelectorAll('[data-header-theme="light"]')]
+        .map((area) => area.getBoundingClientRect())
+        .filter((rect) => rect.top <= 45 && rect.bottom > 45);
+      const onDarkStory = storyRect.bottom > 45 && progress > 0.45;
+      // The logo and the menu button can be over two different project cards.
+      const isOnDark = (selector) => {
+        const item = headerRef.current?.querySelector(selector)?.getBoundingClientRect();
+        return onDarkStory || (!!item && isOverArea(item, darkAreas));
+      };
+      const nextDark = { brand: isOnDark('.brand'), menu: isOnDark('.menu-toggle') };
+      if (nextDark.brand !== lastDark.brand || nextDark.menu !== lastDark.menu) {
         lastDark = nextDark;
         setDarkScene(nextDark);
       }
@@ -87,14 +93,14 @@ export default function PortfolioHero() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className={`site-header ${darkScene ? 'site-header--light' : ''}`}>
+      <header ref={headerRef} className={`site-header ${darkScene.brand ? 'site-header--light' : ''}`}>
         <a href="#top" className="brand" aria-label="Lokesh Dhakar, back to top">ld<span>.</span></a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#top">Home</a>
           {links.map((link) => <a key={link.label} href={link.href}>{link.label}</a>)}
         </nav>
         <a className="contact-button" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
-        <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>
+        <button className={`menu-toggle ${darkScene.menu ? 'menu-toggle--light' : ''}`} type="button" aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>
           <span></span><span></span>
         </button>
         <nav id="mobile-menu" className={`mobile-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Mobile navigation" hidden={!menuOpen} data-lenis-prevent>
