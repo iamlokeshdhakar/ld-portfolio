@@ -2,7 +2,7 @@
  * Drawings on a 120 by 120 sheet, in the color of the text. Each one is two paths:
  * line has an outline only, solid is filled as well.
  */
-const DRAWINGS = {
+export const DRAWINGS = {
   // A question among points. The ones inside the ring are the answer.
   nearest: {
     line: "M39 56a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM22 56a40 40 0 1 0 80 0a40 40 0 1 0 -80 0zM5 56a57 57 0 1 0 114 0a57 57 0 1 0 -114 0zM62 56L50 48M62 56L69 40M62 56L75 64M62 56L55 71M27.4 30a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM89.4 22a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM97.4 70a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM81.4 98a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM23.4 86a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM11.4 56a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM57.4 8a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM91.4 46a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z",
