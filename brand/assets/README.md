@@ -15,7 +15,7 @@ The square avatar and the header wordmark have separate roles. Use the original 
 
 - [Circled arrow](graphics/arrow-up-right.svg) and [spark](graphics/spark.svg) are scalable adaptations of the portfolio's `↗` and `✳` typographic motifs. For a dark arrow, replace the ink stroke with Paper as needed.
 - [Blue reveal background](graphics/blue-reveal-1920x1080.png) translates the portfolio CSS gradient into a full bleed 16:9 asset. For other aspect ratios, use the same [CSS background recipe](brand.css) on the target canvas.
-- [Brand styles](brand.css) expose the palette as CSS custom properties and register local font faces. The source share card is defined in [opengraph-image.jsx](../../app/opengraph-image.jsx).
+- [Brand styles](brand.css) expose the palette as CSS custom properties and register local font faces. The source share card is defined in [share-picture.jsx](../../app/share-picture.jsx).
 
 ## Fonts
 

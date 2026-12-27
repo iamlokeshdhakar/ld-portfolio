@@ -38,7 +38,7 @@ All values in the following table come from the portfolio. The role column defin
 | Periwinkle / white | `#C4CAFF` / `#FFFFFF` | Inverse header dot and letters. Periwinkle also works for sparse dark chapter accents. |
 | Notes navy / lilac / ink | `#252845` / `#DADBF1` / `#20213A` | Field Notes chapter surface, preview surface, and text on lilac. |
 | Notes pale accent | `#BCBFE7` | Field Notes hero emphasis. Use on Notes Navy. |
-| OG dot / subtext | `#BFC5FF` / `#D0D1E8` | Existing social card accents. Use when following the portfolio's share card. |
+| OG dot / subtext | `#BFC5FF` / `#D0D1E8` | Accents of the first social card, which used Notes Navy. The current card follows the Paper scene. |
 | Paper rule / stone rule / dark rule | `#C9C4BC` / `#C5C3BD` / `#555550` | Section dividers. Keep text separate from the rule and use a stronger stroke if it must communicate meaning. |
 
 ### Pick one scene
